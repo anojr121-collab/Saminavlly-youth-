@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semini Youth | Christmas</title>
+
+<style>
+:root {
+  --cream: #f8f0df;
+  --brown: #68452e;
+  --white: #fffaf0;
+  --beige: #ead9c2;
+  --red: #a83232;
+  --gold: #d6a94b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: var(--cream);
+  color: var(--brown);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.site {
+  opacity: 0;
+  animation: showSite 1s 3.4s forwards;
+}
+
+@keyframes showSite {
+  to { opacity: 1; }
+}
+
+/* CHRISTMAS INTRO */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #fff7df, #a83232);
+  animation: introOut 0.8s 3.2s forwards;
+}
+
+.intro h1 {
+  color: white;
+  font-size: clamp(25px, 6vw, 42px);
+  text-shadow: 0 0 15px gold;
+}
+
+.santa {
+  font-size: 75px;
+  animation: santaMove 1s infinite alternate;
+}
+
+@keyframes santaMove {
+  to { transform: translateY(-10px); }
+}
+
+.gift {
+  position: relative;
+  width: 125px;
+  height: 105px;
+  margin-top: 25px;
+  background: var(--red);
+  border: 4px solid gold;
+  border-radius: 5px;
+  box-shadow: 0 0 25px gold;
+}
+
+.gift::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 100%;
+  left: 48px;
+  background: gold;
+}
+
+.gift::after {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 100%;
+  top: 35px;
+  background: gold;
+}
+
+.lid {
+  position: absolute;
+  width: 140px;
+  height: 25px;
+  left: -11px;
+  top: -25px;
+  background: #8d2525;
+  border: 4px solid gold;
+  border-radius: 5px;
+  transform-origin: left bottom;
+  animation: openGift 1s 1.5s forwards;
+  z-index: 2;
+}
+
+.glow {
+  position: absolute;
+  width: 170px;
+  height: 150px;
+  top: -45px;
+  left: -25px;
+  border-radius: 50%;
+  background: #ffe9a3;
+  filter: blur(35px);
+  opacity: 0;
+  animation: glowOn 1s 1.7s forwards;
+}
+
+@keyframes openGift {
+  to { transform: rotate(-115deg) translateY(-15px); }
+}
+
+@keyframes glowOn {
+  to { opacity: 0.9; }
+}
+
+@keyframes introOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* CHRISTMAS LIGHTS */
+
+.lights {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  background: var(--brown);
+}
+
+.lights span {
+  width: 13px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffdc62;
+  box-shadow: 0 0 12px #ffdc62;
+  animation: blink 1s infinite alternate;
+}
+
+.lights span:nth-child(even) {
+  background: #ff7777;
+  box-shadow: 0 0 12px #ff7777;
+  animation-delay: 0.5s;
+}
+
+@keyframes blink {
+  to { opacity: 0.35; }
+}
+
+/* HEADER */
+
+header {
+  padding: 25px 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  animation: dropIn 1s;
+}
+
+.logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+header h1 {
+  font-size: clamp(30px, 7vw, 55px);
+  margin: 5px;
+  color: var(--red);
+  text-shadow: 0 0 12px #e6bd70;
+  animation: titleGlow 2s infinite alternate;
+}
+
+@keyframes dropIn {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes titleGlow {
+  to { text-shadow: 0 0 22px #d6a94b; }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  width: min(900px, 92%);
+  margin: 25px auto;
+  padding: 25px 18px;
+  background: var(--white);
+  border: 2px solid var(--brown);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #68452e20;
+}
+
+h2 {
+  color: var(--red);
+  margin-top: 5px;
+}
+
+.greeting {
+  background: var(--beige);
+  animation: popIn 1s 3.6s both;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.greeting p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* PROGRAMS */
+
+.program-list {
+  padding: 0;
+  list-style: none;
+}
+
+.program-list li {
+  margin: 12px 0;
+  padding: 13px;
+  background: var(--beige);
+  border-left: 5px solid var(--red);
+  border-radius: 7px;
+  animation: slideIn 0.7s both;
+}
+
+.program-list li:nth-child(1) { animation-delay: 0.2s; }
+.program-list li:nth-child(2) { animation-delay: 0.5s; }
+.program-list li:nth-child(3) { animation-delay: 0.8s; }
+.program-list li:nth-child(4) { animation-delay: 1.1s; }
+
+@keyframes slideIn {
+  from { transform: translateX(-35px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* VIDEOS */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.video-card {
+  padding: 8px;
+  background: var(--beige);
+  border: 1px solid var(--brown);
+  border-radius: 12px;
+  animation: slideIn 0.8s both;
+}
+
+.video-card:nth-child(2) { animation-delay: 0.3s; }
+.video-card:nth-child(3) { animation-delay: 0.6s; }
+.video-card:nth-child(4) { animation-delay: 0.9s; }
+
+.video-card iframe {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  border-radius: 8px;
+}
+
+.video-card:hover {
+  transform: scale(1.03);
+  transition: 0.3s;
+}
+
+/* SOCIAL LINKS */
+
+.social a {
+  display: inline-block;
+  margin: 8px;
+  padding: 12px 22px;
+  background: var(--red);
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background: var(--brown);
+  transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 25px 12px;
+  background: var(--brown);
+  color: white;
+}
+
+footer h2 {
+  color: #ffe1a0;
+  animation: bounce 1.5s infinite alternate;
+}
+
+@keyframes bounce {
+  to { transform: translateY(-7px); }
+}
+
+/* FALLING SNOW */
+
+.snow {
+  position: fixed;
+  top: -15px;
+  z-index: 10;
+  color: white;
+  font-size: 20px;
+  pointer-events: none;
+  animation: snowFall 8s linear infinite;
+}
+
+.snow:nth-of-type(1) { left: 10%; animation-delay: 0s; }
+.snow:nth-of-type(2) { left: 30%; animation-delay: 2s; }
+.snow:nth-of-type(3) { left: 55%; animation-delay: 4s; }
+.snow:nth-of-type(4) { left: 75%; animation-delay: 1s; }
+.snow:nth-of-type(5) { left: 90%; animation-delay: 3s; }
+
+@keyframes snowFall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  header {
+    gap: 10px;
+  }
+
+  .logo {
+    width: 55px;
+    height: 55px;
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  section {
+    padding: 18px 12px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .intro {
+    display: none;
+  }
+
+  .site {
+    opacity: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHRISTMAS INTRO -->
+<div class="intro">
+  <h1>🎄 Merry Christmas 🎄</h1>
+  <div class="santa">🎅</div>
+  <p style="color:white;">A special gift for you...</p>
+  <div class="gift">
+    <div class="glow"></div>
+    <div class="lid"></div>
+  </div>
+</div>
+
+<!-- SNOW -->
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+
+<div class="site">
+
+  <!-- CHRISTMAS LIGHTS -->
+  <div class="lights">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <img src="logo-left.png" alt="Left Logo" class="logo">
+
+    <h1>Semini Youth</h1>
+
+    <img src="logo-right.png" alt="Right Logo" class="logo">
+  </header>
+
+  <!-- CHRISTMAS GREETING -->
+  <section class="greeting">
+    <h2>🎄 Merry Christmas! 🎄</h2>
+    <p>
+      May the joy of Christmas fill your heart with peace,
+      love and happiness. May the light of Christ guide
+      our lives and bring hope to everyone.
+    </p>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section>
+    <h2>Our Programs in 2026</h2>
+
+    <ul class="program-list">
+      <li>Google Meeting</li>
+      <li>Food Fest</li>
+      <li>Cleaning the Road</li>
+      <li>District-Level Promotional Video</li>
+    </ul>
+  </section>
+
+  <!-- VIDEOS -->
+  <section>
+    <h2>Our Videos</h2>
+
+    <div class="video-grid">
+
+      <div class="video-card">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/VIDEO_ID_1"
+          title="Video 1"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="video-card">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/VIDEO_ID_2"
+          title="Video 2"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="video-card">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/VIDEO_ID_3"
+          title="Video 3"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div class="video-card">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/VIDEO_ID_4"
+          title="Video 4"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA -->
+  <section class="social">
+    <h2>Connect With Us</h2>
+
+    <a href="https://www.instagram.com/your_username"
+       target="_blank">
+      Instagram
+    </a>
+
+    <a href="https://www.youtube.com/@your_channel"
+       target="_blank">
+      YouTube
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>🎄 Happy Christmas! 🎄</h2>
+
+    <p>
+      “The light shines in the darkness, and the darkness
+      has not overcome it.”
+    </p>
+
+    <p>John 1:5</p>
+
+    <p>© 2026 Semini Youth</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
